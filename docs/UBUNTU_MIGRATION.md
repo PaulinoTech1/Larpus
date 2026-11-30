@@ -15,3 +15,9 @@ Treat native Ubuntu as a new deployment target. The existing station uses a dedi
 2. Rebuild the Python and Node environments on Ubuntu. Review the scripts under deploy/windows-home for Windows drive mounts and WSL-specific startup assumptions. Rebuild the Podman deployment with equivalent service identities, private networking, and read-only mounts where required.
 3. Restore model and voice assets, private knowledge, release state, and credentials with their intended ownership and permissions. Verify GPU support and test offline inference, voice, retrieval, and gateway authorization in an isolated candidate.
 4. Prepare a frozen candidate only after the native host dependencies work. Check readiness, compare representative responses and service behavior, and rehearse rollback before authorizing activation. Retain the Windows recovery copies until the Ubuntu station passes those checks.
+
+## Hermes integration
+
+LARPUS runs as part of Hermes in the current setup. Include the Hermes profiles, connector code, and integration configuration in the private migration inventory. Record which profile is used and how it reaches the LARPUS backend. Treat account credentials and private workspace data as separate restore inputs.
+
+On native Ubuntu 26.04, restore the integration with its existing access restrictions. Validate profile selection, a request through Hermes to LARPUS, and the expected behavior when the backend is unavailable before switching over.
